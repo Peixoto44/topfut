@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TopFut — Ranking de Jogadores</title>
+<meta name="description" content="Descobre, compara e vota nos melhores jogadores de futebol. Ranking de futebol criado pela comunidade.">
+<meta name="theme-color" content="#07130f">
+<style>
+:root{--bg:#07130f;--panel:#102019;--panel2:#14291f;--line:#244334;--green:#a6f36b;--muted:#a9b9ae;--white:#f4f8f3}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#183b27 0,transparent 35%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Arial}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#07130feF;backdrop-filter:blur(14px);z-index:5}
+.nav{max-width:1100px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.logo{font-size:23px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--green)}nav{display:flex;gap:18px;color:var(--muted);font-size:14px}nav a{color:inherit;text-decoration:none}
+main{max-width:1100px;margin:auto;padding:38px 22px 70px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:11px}
+h1{font-size:clamp(35px,6vw,62px);line-height:1.02;letter-spacing:-2.5px;margin:12px 0}.lead{color:var(--muted);max-width:600px;font-size:16px}
+.hero{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.hero-mark{font-size:90px;filter:drop-shadow(0 10px 30px #a6f36b33)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0 16px}.search,select{background:var(--panel);border:1px solid var(--line);color:var(--white);border-radius:11px;padding:12px 14px;font:inherit}.search{flex:1;min-width:190px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab,.vote,.reset{border:1px solid var(--line);background:var(--panel);color:var(--white);padding:9px 14px;border-radius:10px;cursor:pointer;font:inherit}.tab.active{background:var(--green);color:#10200f;border-color:var(--green);font-weight:800}
+.tablewrap{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0c1a13}.tablehead,.player{display:grid;grid-template-columns:55px 1.7fr .8fr .7fr 100px;align-items:center;gap:12px;padding:14px 18px}.tablehead{background:var(--panel2);color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.player{border-top:1px solid #1b3427}.player:hover{background:#12251a}.rank{font-size:20px;font-weight:900;color:var(--muted)}.person{display:flex;align-items:center;gap:12px;min-width:0}.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#315a3b,#142b1d);font-weight:900;color:var(--green);border:1px solid #47734c}.name{font-weight:800}.club,.muted{color:var(--muted);font-size:12px}.score{font-weight:900;color:var(--green);font-size:19px}.vote{padding:7px 10px;font-size:12px}.vote:hover{border-color:var(--green);color:var(--green)}
+.note{margin-top:14px;color:var(--muted);font-size:12px}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:24px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px}.card h2{font-size:17px;margin:0 0 7px}.card p{color:var(--muted);font-size:13px;margin:0}.ai{display:flex;gap:12px;align-items:flex-start}.aiicon{font-size:25px}.footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:650px){nav{display:none}.hero-mark{font-size:55px}.tablehead,.player{grid-template-columns:34px 1.5fr .65fr 70px;padding:12px 10px;gap:7px}.hide-mobile{display:none}.avatar{width:36px;height:36px}.bottom{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">TOP<span>FUT</span> ⚽</div><nav><a href="#ranking">Ranking</a><a href="#sobre">Como funciona</a></nav><div class="eyebrow">A tua opinião conta</div></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">O futebol é debatido aqui</div><h1>Quem são os<br><span style="color:var(--green)">melhores?</span></h1><p class="lead">Um ranking de jogadores de futebol que cresce com os votos da comunidade. Pesquisa, compara e escolhe os teus favoritos.</p></div><div class="hero-mark">⚽</div></section>
+<section id="ranking">
+<div class="toolbar"><input id="search" class="search" placeholder="🔎  Procurar jogador ou clube..." aria-label="Pesquisar jogador"><select id="sort" aria-label="Ordenar"><option value="score">Maior pontuação</option><option value="name">Nome (A–Z)</option></select></div>
+<div class="tabs"><button class="tab active" data-filter="Todos">Todos</button><button class="tab" data-filter="Avançado">Avançados</button><button class="tab" data-filter="Médio">Médios</button><button class="tab" data-filter="Defesa">Defesas</button><button class="tab" data-filter="Guarda-redes">Guarda-redes</button></div>
+<div class="tablewrap" style="margin-top:15px"><div class="tablehead"><span>#</span><span>Jogador</span><span class="hide-mobile">Posição</span><span>Pontos</span><span>Ação</span></div><div id="rows"></div></div>
+<p class="note">Ranking demonstrativo: jogadores e pontuações iniciais são exemplos. Os votos ficam guardados neste navegador.</p>
+</section>
+<section class="bottom" id="sobre">
+<div class="card ai"><div class="aiicon">🤖</div><div><h2>Assistente de ranking</h2><p id="insight">A analisar a classificação...</p></div></div>
+<div class="card"><h2>Como é calculado?</h2><p>Cada voto acrescenta um ponto ao jogador escolhido. A lista atualiza-se automaticamente e podes ordenar por pontuação ou nome.</p></div>
+</section>
+</main><footer class="footer">TOPFUT · Projeto independente de fãs de futebol · Não afiliado a clubes ou ligas.</footer>
+<script>
+const initial=[
+{name:"Kylian Mbappé",club:"Real Madrid",pos:"Avançado",score:98,tag:"KM"},
+{name:"Erling Haaland",club:"Manchester City",pos:"Avançado",score:96,tag:"EH"},
+{name:"Lamine Yamal",club:"Barcelona",pos:"Avançado",score:95,tag:"LY"},
+{name:"Jude Bellingham",club:"Real Madrid",pos:"Médio",score:94,tag:"JB"},
+{name:"Vinícius Júnior",club:"Real Madrid",pos:"Avançado",score:93,tag:"VJ"},
+{name:"Pedri",club:"Barcelona",pos:"Médio",score:92,tag:"P"},
+{name:"Virgil van Dijk",club:"Liverpool",pos:"Defesa",score:91,tag:"VD"},
+{name:"Rúben Dias",club:"Manchester City",pos:"Defesa",score:90,tag:"RD"},
+{name:"Rodri",club:"Manchester City",pos:"Médio",score:89,tag:"R"},
+{name:"Thibaut Courtois",club:"Real Madrid",pos:"Guarda-redes",score:88,tag:"TC"},
+{name:"Diogo Costa",club:"FC Porto",pos:"Guarda-redes",score:87,tag:"DC"},
+{name:"Bruno Fernandes",club:"Manchester United",pos:"Médio",score:86,tag:"BF"},
+{name:"Viktor Gyökeres",club:"Arsenal",pos:"Avançado",score:85,tag:"VG"},
+{name:"António Silva",club:"Benfica",pos:"Defesa",score:84,tag:"AS"},
+{name:"Francisco Trincão",club:"Sporting CP",pos:"Avançado",score:83,tag:"FT"}
+];
+let players=initial.map((p,i)=>({...p,id:i}));
+try{const saved=JSON.parse(localStorage.getItem("topfut-votes")||"{}");players.forEach(p=>p.score+=saved[p.id]||0)}catch(e){}
+let filter="Todos";
+function render(){
+ const q=document.getElementById("search").value.toLowerCase(),sort=document.getElementById("sort").value;
+ let list=players.filter(p=>(filter==="Todos"||p.pos===filter)&&(p.name+" "+p.club).toLowerCase().includes(q));
+ list.sort(sort==="name"?(a,b)=>a.name.localeCompare(b.name,"pt"):(a,b)=>b.score-a.score);
+ document.getElementById("rows").innerHTML=list.map((p,i)=>`<div class="player"><span class="rank">${i+1}</span><div class="person"><div class="avatar">${p.tag}</div><div><div class="name">${p.name}</div><div class="club">${p.club}</div></div></div><span class="muted hide-mobile">${p.pos}</span><span class="score">${p.score}</span><button class="vote" data-vote="${p.id}">＋ Votar</button></div>`).join("")||'<p style="padding:20px;color:#a9b9ae">Não foram encontrados jogadores.</p>';
+ document.getElementById("insight").textContent=players.slice().sort((a,b)=>b.score-a.score).slice(0,3).map((p,i)=>`${i+1}. ${p.name}`).join(" · ")+" lideram atualmente o ranking demonstrativo.";
+ document.querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",()=>vote(Number(b.dataset.vote))));
+}
+function vote(id){let p=players.find(x=>x.id===id);p.score++;let saved={};try{saved=JSON.parse(localStorage.getItem("topfut-votes")||"{}")}catch(e){}saved[id]=(saved[id]||0)+1;localStorage.setItem("topfut-votes",JSON.stringify(saved));render()}
+document.getElementById("search").addEventListener("input",render);document.getElementById("sort").addEventListener("change",render);
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()}));
+render();
+</script>
+</body></html>
